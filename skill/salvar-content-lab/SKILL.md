@@ -24,7 +24,7 @@ transcrição e autor sozinho. Esta skill garante o servidor, envia os links e r
    Sempre com aspas em cada URL. O repositório é achado pelo caminho real da skill; se a skill foi
    copiada (não linkada), defina `CONTENT_LAB_DIR=/caminho/do/content-lab`.
 
-3. **Se algum item voltar com aviso `Indexação parcial: sem chave de IA`**, indexe você mesmo:
+3. **Normalmente o app indexa sozinho** (pela assinatura do Claude Code ou por chave de API). Só se algum item voltar com aviso `Indexação parcial`, indexe você mesmo:
    - `GET http://localhost:5190/api/items/ID/context` devolve legenda e transcrição.
    - Escreva em pt-BR: `title` (até 70 caracteres, sem hashtags nem "comenta X"), `summary` (1 a 2 frases),
      `explanation` (80 a 250 palavras em markdown simples, só com o que está no material), `category`

@@ -22,7 +22,13 @@ npm start        # http://localhost:5190
 
 ## Usar com o seu Claude
 
-### 1. Skill no Claude Code (recomendado)
+### Indexação automática pela sua assinatura (padrão)
+
+Se o [Claude Code](https://claude.com/claude-code) estiver instalado e logado na sua conta, o app usa o comando `claude -p` para indexar cada link (título, resumo, explicação, categoria e tags). Consome a sua assinatura Claude, **sem chave de API e sem custo por uso**. Não precisa configurar nada: rode `claude` uma vez no terminal para entrar na conta e suba o app.
+
+O app chama o Claude Code sem ferramentas, sem plugins e fora de qualquer projeto, só para classificar o texto do link.
+
+### Skill no Claude Code
 
 ```bash
 npm run install-skill
@@ -30,11 +36,9 @@ npm run install-skill
 
 Reinicie o Claude Code. Depois é só mandar links no chat: "salva isso no content lab: https://...". O Claude sobe o servidor se precisar, envia os links, espera a extração e responde com o resumo do que entrou.
 
-**Sem chave de API:** se o app não tiver chave de IA, o próprio Claude Code lê o conteúdo e preenche título, resumo, explicação, categoria e tags. Nada a configurar.
+### Chave de API (opcional)
 
-### 2. Indexação automática por API (opcional)
-
-Se preferir que o app indexe sozinho, defina uma das chaves antes de subir:
+Se preferir pagar por uso em vez de usar a assinatura, defina uma chave antes de subir. Ela tem prioridade sobre o Claude Code:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...     # API da Anthropic
@@ -43,14 +47,13 @@ export OPENROUTER_API_KEY=sk-or-...     # OpenRouter
 npm start
 ```
 
-No macOS, a chave do OpenRouter também pode vir do Keychain (item `openrouter-api-key`).
-
 ## Configuração
 
 | Variável | Padrão | Para quê |
 |---|---|---|
 | `CONTENT_LAB_PORT` | `5190` | Porta do servidor |
-| `CONTENT_LAB_MODEL` | `claude-sonnet-5-5` (Anthropic) ou `anthropic/claude-sonnet-5.5` (OpenRouter) | Modelo da indexação |
+| `CONTENT_LAB_AI` | automático | Força o provedor: `claude`, `anthropic`, `openrouter` ou `off` |
+| `CONTENT_LAB_MODEL` | padrão do provedor | Modelo da indexação (opcional) |
 | `CONTENT_LAB_DIR` | pasta do repo | Onde a skill procura o `server.js`, se você copiou a skill em vez de linkar |
 
 ## API local

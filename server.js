@@ -58,7 +58,7 @@ async function processItem(id) {
       category: ai?.category || 'Outro',
       tags: ai?.tags || [],
       status: 'ready',
-      error: aiError ? `Indexação parcial: ${aiError}` : ai ? null : 'Indexação parcial: sem chave de IA',
+      error: aiError ? `Indexação parcial: ${aiError}` : ai ? null : 'Indexação parcial: sem IA disponível (entre no Claude Code com `claude` ou defina uma chave de API)',
     });
     console.log(`✓ #${id} ${item.network} ${ex.format}`);
   } catch (e) {
