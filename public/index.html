@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Content Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121216'/%3E%3Cpath d='M16 6l8.7 5v10L16 26l-8.7-5V11z' fill='none' stroke='%23a99bff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-hex" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <nav class="seg" id="networkSeg" aria-label="Rede">
+      <button data-network="all" class="active"><svg><use href="#i-grid"/></svg>Todos</button>
+      <button data-network="instagram"><svg><use href="#i-ig"/></svg>Instagram</button>
+      <button data-network="youtube"><svg><use href="#i-yt"/></svg>YouTube</button>
+      <button data-network="linkedin"><svg><use href="#i-li"/></svg>LinkedIn</button>
+    </nav>
+
+    <div class="brand">
+      <div class="brand-crumb">Biblioteca de referências</div>
+      <h1 class="brand-title">CONTENT LAB</h1>
+      <div class="brand-stats" id="stats"></div>
+    </div>
+
+    <div class="top-right">
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Buscar na biblioteca" autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+      <button class="btn" id="addBtn"><svg><use href="#i-plus"/></svg>Adicionar</button>
+      <div class="clock" id="clock"></div>
+    </div>
+  </header>
+
+  <aside class="panel filters" id="filters">
+    <div class="panel-head">
+      <button class="panel-title" id="filtersToggle"><svg><use href="#i-filter"/></svg>Filtros <span class="count f-toggle" id="filtersCount"></span></button>
+      <button class="link" id="clearFilters">Limpar</button>
+    </div>
+    <div class="f-section">
+      <div class="f-label">Formato</div>
+      <div class="chips" id="formatChips"></div>
+    </div>
+    <div class="f-section">
+      <div class="f-label">Categoria</div>
+      <div class="f-list" id="categoryList"></div>
+    </div>
+    <div class="f-section">
+      <div class="f-label">Palavras-chave</div>
+      <div class="chips" id="tagChips"></div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="active-filters" id="activeFilters"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="empty-orb"><svg><use href="#i-hex"/></svg></div>
+      <h2>Nada por aqui ainda</h2>
+      <p>Cole um link do Instagram, YouTube ou LinkedIn em qualquer lugar da tela (⌘V) ou clique em <b>Adicionar</b>.</p>
+    </div>
+  </main>
+
+  <aside class="panel queue" id="queuePanel" hidden>
+    <div class="panel-head"><span class="panel-title"><svg><use href="#i-spark"/></svg>Processando <span class="count" id="queueCount">0</span></span></div>
+    <div id="queueList"></div>
+  </aside>
+
+  <div class="dock" role="toolbar" aria-label="Visualização">
+    <button data-view="grid" class="active" title="Grade"><svg><use href="#i-grid"/></svg></button>
+    <button data-view="list" title="Lista"><svg><use href="#i-list"/></svg></button>
+    <span class="dock-sep"></span>
+    <button id="sortBtn" title="Ordenar"><svg><use href="#i-sort"/></svg><span id="sortLabel">Recentes</span></button>
+    <span class="dock-sep"></span>
+    <button id="dockAdd" title="Adicionar (N)"><svg><use href="#i-plus"/></svg></button>
+  </div>
+
+  <!-- Adicionar -->
+  <div class="modal-wrap" id="addModal" hidden>
+    <div class="modal add">
+      <div class="modal-head">
+        <h3>Adicionar conteúdo</h3>
+        <button class="icon-btn" data-close><svg><use href="#i-x"/></svg></button>
+      </div>
+      <p class="muted">Um link por linha. Instagram (post ou reel), YouTube e LinkedIn. A IA lê, resume e indexa.</p>
+      <textarea id="addInput" rows="6" placeholder="https://www.instagram.com/reel/...&#10;https://youtu.be/..."></textarea>
+      <div class="modal-foot">
+        <span class="muted small">⌘ + Enter para salvar</span>
+        <button class="btn primary" id="addSubmit">Salvar na biblioteca</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalhe -->
+  <div class="modal-wrap" id="detailModal" hidden>
+    <div class="modal detail" id="detail"></div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+      <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
+      <symbol id="i-li" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/></symbol>
+      <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 2.5 14.5 0 17M12 3.5c-2.5 2.5-2.5 14.5 0 17"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+      <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M12 12l8-4.6M12 12v9.2M12 12L4 7.4"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    </defs>
+  </svg>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

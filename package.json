@@ -1,0 +1,19 @@
+{
+  "name": "content-lab",
+  "version": "0.1.0",
+  "description": "Biblioteca local de posts (Instagram, YouTube, LinkedIn) com indexação por IA",
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "install-skill": "node scripts/install-skill.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vzbaggio/content-lab.git"
+  }
+}
